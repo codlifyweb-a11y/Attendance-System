@@ -1,6 +1,6 @@
 const ReportsView = {
-    render() {
-        return `
+  render() {
+    return /*html*/ `
             <div class="reports-view">
                 <header style="margin-bottom: 2rem;">
                     <h1 style="font-size: 1.75rem; font-weight: 700;">Reportes y Estadísticas</h1>
@@ -10,13 +10,31 @@ const ReportsView = {
                 <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem;">
                     <div class="card">
                         <h2 style="font-size: 1.125rem; font-weight: 600; margin-bottom: 1.5rem;">Asistencia Mensual</h2>
+                        
+                        <!-- Se mantiene el contenedor principal -->
                         <div style="height: 300px; display: flex; align-items: flex-end; justify-content: space-between; padding-top: 1rem;">
-                            ${[65, 80, 75, 90, 85, 95, 70, 88, 92, 78, 82, 85].map((val, i) => `
-                                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
-                                    <div style="width: 70%; background-color: var(--accent-color); border-radius: 4px 4px 0 0; height: ${val}%; opacity: ${i === 5 ? '1' : '0.6'};"></div>
-                                    <span style="font-size: 0.7rem; color: var(--text-secondary);">${['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'][i]}</span>
+                            ${[65, 80, 75, 90, 85, 95, 70, 88, 92, 78, 82, 85]
+                              .map(
+                                (val, i) => /*html*/ `
+
+                                <!-- Cambiamos a justify-content: flex-end y height: 100% para alinear desde abajo hacia arriba -->
+                                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 0.5rem; height: 100%;">
+                                    
+                                    <!-- NUEVO: Aquí mostramos el número exacto sobre la barra -->
+                                    <span style="font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); opacity: ${i === 5 ? "1" : "0.7"};">
+                                        ${val}%
+                                    </span>
+                                    
+                                    <!-- La barra de color -->
+                                    <div style="width: 70%; background-color: var(--accent-color); border-radius: 4px 4px 0 0; height: ${val}%; opacity: ${i === 5 ? "1" : "0.6"};"></div>
+                                    
+                                    <!-- La letra del mes -->
+                                    <span style="font-size: 0.7rem; color: var(--text-secondary);">${["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"][i]}</span>
+                                
                                 </div>
-                            `).join('')}
+                            `,
+                              )
+                              .join("")}
                         </div>
                     </div>
 
@@ -73,9 +91,9 @@ const ReportsView = {
                 </div>
             </div>
         `;
-    },
+  },
 
-    init() {}
+  init() {},
 };
 
 export default ReportsView;
